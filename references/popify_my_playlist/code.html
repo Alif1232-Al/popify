@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#cdc0e9",
+            "surface-bright": "#3b383e",
+            "on-primary-fixed-variant": "#4f378a",
+            "surface-variant": "#36343a",
+            "on-tertiary-fixed": "#241a00",
+            "surface-container": "#211f24",
+            "surface": "#141218",
+            "on-surface-variant": "#cbc4d2",
+            "on-secondary": "#342b4b",
+            "on-primary": "#381e72",
+            "on-tertiary": "#3e2e00",
+            "primary-fixed-dim": "#cfbcff",
+            "surface-container-lowest": "#0f0d13",
+            "on-tertiary-fixed-variant": "#594400",
+            "background": "#141218",
+            "on-secondary-container": "#bfb2da",
+            "surface-container-low": "#1d1b20",
+            "on-primary-container": "#e0d2ff",
+            "tertiary": "#e7c365",
+            "surface-tint": "#cfbcff",
+            "outline-variant": "#494551",
+            "secondary-container": "#4d4465",
+            "inverse-surface": "#e6e0e9",
+            "primary": "#cfbcff",
+            "primary-fixed": "#e9ddff",
+            "on-tertiary-container": "#503d00",
+            "on-surface": "#e6e0e9",
+            "on-error-container": "#ffdad6",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#ffdf93",
+            "tertiary-container": "#c9a74d",
+            "on-error": "#690005",
+            "outline": "#948e9c",
+            "surface-container-high": "#2b292f",
+            "secondary": "#cdc0e9",
+            "secondary-fixed": "#e9ddff",
+            "inverse-primary": "#6750a4",
+            "on-secondary-fixed": "#1f1635",
+            "tertiary-fixed-dim": "#e7c365",
+            "primary-container": "#6750a4",
+            "error": "#ffb4ab",
+            "surface-container-highest": "#36343a",
+            "on-background": "#e6e0e9",
+            "inverse-on-surface": "#322f35",
+            "on-secondary-fixed-variant": "#4b4263",
+            "surface-dim": "#141218",
+            "on-primary-fixed": "#22005d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "lg": "40px",
+            "gutter": "16px",
+            "sm": "16px",
+            "md": "24px",
+            "xs": "8px",
+            "base": "4px",
+            "margin-mobile": "20px",
+            "xl": "64px",
+            "margin-desktop": "48px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "headline-lg-mobile": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "headline-lg": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "display-md": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #050505;
+      color: #e6e0e9;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(33, 31, 36, 0.6);
+      backdrop-filter: blur(32px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ambient-glow {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 0% 0%, rgba(103, 80, 164, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 100% 100%, rgba(207, 188, 255, 0.1) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .play-button-glow {
+      box-shadow: 0 0 32px rgba(103, 80, 164, 0.4);
+    }
+    .active-row-glow {
+      background: linear-gradient(90deg, rgba(207, 188, 255, 0.08) 0%, transparent 100%);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen">
+<div class="ambient-glow"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-base">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">person</span>
+</div>
+</div>
+<h1 class="font-display-md text-display-md tracking-tighter text-primary dark:text-primary-fixed-dim">POPIFY</h1>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Playlist Header Section -->
+<section class="flex flex-col md:flex-row gap-lg mb-xl items-end">
+<div class="w-full md:w-72 aspect-square rounded-xl overflow-hidden shadow-2xl relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic, moody high-fidelity album cover for a lo-fi midnight playlist. The image features a rain-streaked window overlooking a blurry, neon-lit cityscape at night with deep indigo and violet hues. A single warm yellow light glows from a distant apartment, creating a sense of cozy solitude and nostalgic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBisnywJUvtlpXkeAEwqAEPAaCE81iBwjpwQ_N6LSXJ-xd42nmJEsWqqU2E6phYH_VRWOBUU09Rwz-THnGa1dR7QORwELdlSALQh2CmM0bDe1y74OsdGyRGOp90xPQBZ4SZKCq-a3yiVRjfNQy0bc-uGVW2FXMeLiOixhdTdnZz4yEEkv2WmKF7zOPJ3UHc0B2UssLTRtUVqfw-rrBpoEn6aLbPFLtQ0seArzBad6kfygotBwfV64LpUIWY_WXXHy8QFDJKrY-Qe9s"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+</div>
+<div class="flex-1 flex flex-col items-start">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-base">Public Playlist</span>
+<h2 class="font-display-lg text-display-lg mb-xs text-on-surface drop-shadow-md">Midnight Rain Solitude</h2>
+<p class="font-body-md text-on-surface-variant mb-md max-w-2xl">A curated collection of atmospheric synth-pop and lo-fi beats designed for the quiet hours of a rainy evening. Emotional, intimate, and deeply resonant.</p>
+<div class="flex items-center gap-md">
+<button class="bg-primary text-on-primary font-headline-lg h-14 px-xl rounded-full flex items-center gap-xs play-button-glow hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            Play All
+          </button>
+<button class="glass-card h-14 w-14 rounded-full flex items-center justify-center text-on-surface hover:bg-white/10 transition-colors border border-white/10">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Playlist Table Headers -->
+<div class="grid grid-cols-[48px_1fr_120px] md:grid-cols-[48px_1fr_1fr_120px] gap-gutter px-md py-xs border-b border-white/5 font-label-sm text-label-sm text-on-surface-variant/60 uppercase tracking-wider mb-sm">
+<div class="text-center">#</div>
+<div>Title</div>
+<div class="hidden md:block">Album</div>
+<div class="text-right flex justify-end">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</div>
+</div>
+<!-- Track List -->
+<div class="flex flex-col gap-base">
+<!-- Active Track -->
+<div class="grid grid-cols-[48px_1fr_120px] md:grid-cols-[48px_1fr_1fr_120px] gap-gutter px-md py-sm items-center rounded-lg active-row-glow border-l-2 border-primary group hover:bg-white/5 transition-all cursor-pointer">
+<div class="text-center font-label-sm text-primary">
+<span class="group-hover:hidden">1</span>
+<span class="material-symbols-outlined hidden group-hover:block text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex items-center gap-md min-w-0">
+<div class="w-10 h-10 rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up of a vintage record player spinning under dim purple studio lights. The aesthetic is grainy and nostalgic, fitting a midnight solitude theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZf5OJMoSX_SBOs0--nA9ohZRbs3QFEirMTbtcPGXgnE5eh6KuIvWX8BEdSvfyQvYY-5r-GTXVxd-vTwI1ouqJwgyqy2UtoslEQJ4HGSt0K9_-hALSNjQg8gQkY19Ddf253vsEcPo6XhYZqwewp3aavj5cNgBVXU7K0X5o8LXvC7QL2eiW0q3ZRInHS6gjLLZs_GfRFqeVVoQdcR_MuxOILh2G4zJ41oKjG4RowJPo1JDhty69bmXkvbJQV4zLYHGpKXTSxh1eTlk"/>
+</div>
+<div class="truncate">
+<p class="font-body-md text-primary truncate">Velvet Echoes</p>
+<p class="font-label-sm text-on-surface-variant/80 truncate">Luna Shadows</p>
+</div>
+</div>
+<div class="hidden md:block font-body-md text-on-surface-variant/80 truncate">The Blue Hour</div>
+<div class="text-right font-label-sm text-on-surface-variant/80">3:42</div>
+</div>
+<!-- Track 2 -->
+<div class="grid grid-cols-[48px_1fr_120px] md:grid-cols-[48px_1fr_1fr_120px] gap-gutter px-md py-sm items-center rounded-lg hover:bg-white/5 transition-all group cursor-pointer">
+<div class="text-center font-label-sm text-on-surface-variant/60">
+<span class="group-hover:hidden">2</span>
+<span class="material-symbols-outlined hidden group-hover:block text-[20px] text-on-surface" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex items-center gap-md min-w-0">
+<div class="w-10 h-10 rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Abstract digital waves of deep purple and cyan light, suggesting rhythmic movement and ambient sound. Minimalist and high-end design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeGOkaiE_V-cFVviJRzs6gpOPkTGtNz3SZVTHmlaS3pocEnwxz4U3BCeCD09W7YBSQ9oA_A9oAqhumGnNSehvJU1IfA0EcIos-PB_jrwaoh53AtX9QiiJDioYqZW1mzNTng6ZKXOK7KhNOmdlOms-U7ZIKextLzd6Hww4l5CbceeoPT9dA5gZZLLYJrt_mw6JLquwu1dfFo8nHfrcHf01XFkBydcEODf7z2UdvOSq3EMIoxT5t7UqM80OfohfevF217e0KE7iCVtM"/>
+</div>
+<div class="truncate">
+<p class="font-body-md text-on-surface truncate">Neon Raindrops</p>
+<p class="font-label-sm text-on-surface-variant/80 truncate">Cyber Drift</p>
+</div>
+</div>
+<div class="hidden md:block font-body-md text-on-surface-variant/80 truncate">Digital Dreams</div>
+<div class="text-right font-label-sm text-on-surface-variant/80">4:15</div>
+</div>
+<!-- Track 3 -->
+<div class="grid grid-cols-[48px_1fr_120px] md:grid-cols-[48px_1fr_1fr_120px] gap-gutter px-md py-sm items-center rounded-lg hover:bg-white/5 transition-all group cursor-pointer">
+<div class="text-center font-label-sm text-on-surface-variant/60">
+<span class="group-hover:hidden">3</span>
+<span class="material-symbols-outlined hidden group-hover:block text-[20px] text-on-surface" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex items-center gap-md min-w-0">
+<div class="w-10 h-10 rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A lone figure walking under a streetlamp at night, reflected in a wet pavement. The mood is cinematic, melancholic, and mysterious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZIZSS2tei28sC4icoZdnwrIPk0B05qC4Y9w5Zi4K1vLC8ntItEixLI4sf2c0-xXPQw58IYdW3CXNE0-c8y09vqOojrvx-2KMzQsbogd7W355fn1Dp6QpOEXMe2Y1363Cl7NHn2Jl06qquA7xlItU8vwmfclC_UKrHE0kX7BevU5-tfSm23_QZfFN785n4NSPzFCNXeuXfc80SCDULRyhHxPijgrFOCYaVB9Sfp21-9NrZA1kJXFzMHhegs3-CNljpYWXWO-5ZUpQ"/>
+</div>
+<div class="truncate">
+<p class="font-body-md text-on-surface truncate">Silent Strangers</p>
+<p class="font-label-sm text-on-surface-variant/80 truncate">The Midnight Society</p>
+</div>
+</div>
+<div class="hidden md:block font-body-md text-on-surface-variant/80 truncate">City Solitude</div>
+<div class="text-right font-label-sm text-on-surface-variant/80">2:58</div>
+</div>
+<!-- Track 4 -->
+<div class="grid grid-cols-[48px_1fr_120px] md:grid-cols-[48px_1fr_1fr_120px] gap-gutter px-md py-sm items-center rounded-lg hover:bg-white/5 transition-all group cursor-pointer">
+<div class="text-center font-label-sm text-on-surface-variant/60">
+<span class="group-hover:hidden">4</span>
+<span class="material-symbols-outlined hidden group-hover:block text-[20px] text-on-surface" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex items-center gap-md min-w-0">
+<div class="w-10 h-10 rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up of raindrops on a glass surface with a blurry background of warm city lights. Soft focus and emotive lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwFUw_Lec_mfN74Xx1dL8uZF3lXxvpVN95SceBu4yIcvEn2RUyHTjvSe6xmjtmCMUUL0gs6FzNzeUZZ3Pvz3jBA0v12a9nunj_QqUcpZha95hV_LYsNgNPPu63lk_5OAasNniqUiG5YIkZtfcldUbT80PH8CH74Qv7gCi0AaqfLZoVneBtyf1l7R283iMLNFaPrRDCSrOFr79oUkE58UEy6yWU9MixXCDXHWX3Trt154DUSK1Z3qXHYENJoYqvAUX77mRcdSf_Kbg"/>
+</div>
+<div class="truncate">
+<p class="font-body-md text-on-surface truncate">Glass &amp; Fog</p>
+<p class="font-label-sm text-on-surface-variant/80 truncate">Vapor Wave</p>
+</div>
+</div>
+<div class="hidden md:block font-body-md text-on-surface-variant/80 truncate">Atmospheres Vol. 1</div>
+<div class="text-right font-label-sm text-on-surface-variant/80">5:12</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-white/5 shadow-[0_-8px_32px_rgba(0,0,0,0.4)] flex justify-around items-center h-20 pb-safe px-4">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-on-surface-variant/60 hover:text-primary transition-colors active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-on-surface-variant/60 hover:text-primary transition-colors active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim drop-shadow-[0_0_12px_rgba(207,188,255,0.4)] active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="library_music" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-label-sm text-label-sm">Library</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-on-surface-variant/60 hover:text-primary transition-colors active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</div>
+</nav>
+<!-- Floating Player Control (Mobile Contextual) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-lg glass-card rounded-full p-2 flex items-center justify-between gap-md shadow-2xl md:hidden">
+<div class="flex items-center gap-sm pl-2">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small circular album art of a record player spinng." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4KECkvMNb5Nu23_o3FuAbZderN6u3R_-kAVCFPFFK-yuWKwJ9gmlqQHu0GQOEuZXiynfY_m41Qe9UkohcgHwbdE0Y3aTWIIeKKiYy0ON2wvgv9j-BX_RBz80WIzHb9A3iX3AaDnjeu0E3jbFln0QuIPEBNs_tTwRLGCWg94vNl4xkbHd5qINxwKa9qB2rQ40T7DuwI5DDruP3yiGF5D2IhNnCc_A3EbazFsx5rG25NBzmy_aXCFl1n9gekzz0VXIdmKm9kXb9N2o"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-primary leading-tight">Velvet Echoes</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant/70">Luna Shadows</span>
+</div>
+</div>
+<div class="flex items-center gap-xs pr-2">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[20px]">skip_previous</span></button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-on-primary rounded-full"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">pause</span></button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[20px]">skip_next</span></button>
+</div>
+</div>
+</body></html>

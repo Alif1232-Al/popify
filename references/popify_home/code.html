@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(33, 31, 36, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .mesh-gradient-bg {
+            background: radial-gradient(circle at 0% 0%, rgba(103, 80, 164, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 100% 100%, rgba(207, 188, 255, 0.1) 0%, transparent 50%),
+                        #050505;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#cdc0e9",
+                    "surface-bright": "#3b383e",
+                    "on-primary-fixed-variant": "#4f378a",
+                    "surface-variant": "#36343a",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-container": "#211f24",
+                    "surface": "#141218",
+                    "on-surface-variant": "#cbc4d2",
+                    "on-secondary": "#342b4b",
+                    "on-primary": "#381e72",
+                    "on-tertiary": "#3e2e00",
+                    "primary-fixed-dim": "#cfbcff",
+                    "surface-container-lowest": "#0f0d13",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "background": "#141218",
+                    "on-secondary-container": "#bfb2da",
+                    "surface-container-low": "#1d1b20",
+                    "on-primary-container": "#e0d2ff",
+                    "tertiary": "#e7c365",
+                    "surface-tint": "#cfbcff",
+                    "outline-variant": "#494551",
+                    "secondary-container": "#4d4465",
+                    "inverse-surface": "#e6e0e9",
+                    "primary": "#cfbcff",
+                    "primary-fixed": "#e9ddff",
+                    "on-tertiary-container": "#503d00",
+                    "on-surface": "#e6e0e9",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#ffdf93",
+                    "tertiary-container": "#c9a74d",
+                    "on-error": "#690005",
+                    "outline": "#948e9c",
+                    "surface-container-high": "#2b292f",
+                    "secondary": "#cdc0e9",
+                    "secondary-fixed": "#e9ddff",
+                    "inverse-primary": "#6750a4",
+                    "on-secondary-fixed": "#1f1635",
+                    "tertiary-fixed-dim": "#e7c365",
+                    "primary-container": "#6750a4",
+                    "error": "#ffb4ab",
+                    "surface-container-highest": "#36343a",
+                    "on-background": "#e6e0e9",
+                    "inverse-on-surface": "#322f35",
+                    "on-secondary-fixed-variant": "#4b4263",
+                    "surface-dim": "#141218",
+                    "on-primary-fixed": "#22005d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "40px",
+                    "gutter": "16px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "margin-mobile": "20px",
+                    "xl": "64px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-md": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md mesh-gradient-bg min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img alt="User Profile" data-alt="A professional close-up portrait of a young man with soft studio lighting. The aesthetic is clean and modern, featuring a dark moody background that complements the midnight theme of the application. High-end photography style with sharp focus on facial features and a subtle bokeh effect." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD4bbFjXUOT0llYSC4AEy1cbzkTsCZyVtZ5YsO7HJq7NSSl7iXo87Vxmf3k7W10hrGOGrxzDs3nKiqqjpBj-dGN3zraB1BNG6VPFba8zPYpyzGgL5s8c3b9pMgKj3gm4Wpb1ALGg-vwnQ2zrfaewNxB0hjUiRvq9gTQaIOwP6XFcO9o-y96JPoc1kTwfsuBR0enCtxup7_Bx2xLiv327qhHnY5Hfhhfia_O6hh3bD9s_tOY_lXsE-ergu_t3BRHtkHhBOLWWGPbhY"/>
+</div>
+</div>
+<h1 class="font-display-md text-display-md tracking-tighter text-primary dark:text-primary-fixed-dim">POPIFY</h1>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<main class="pt-24 pb-48 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Hero Mood Section -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Good Evening</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<div class="glass-card p-4 rounded-xl flex items-center gap-md group cursor-pointer hover:bg-white/10 transition-all active:scale-95">
+<div class="w-16 h-16 rounded-lg overflow-hidden shadow-lg">
+<img alt="Mood Mix" data-alt="Abstract album art featuring deep indigo and violet smoke swirls, representing a midnight jazz mood. The lighting is low-key with soft neon purple edges, creating a sense of solitude and calm. Professional digital art style with fine noise texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvRA5Ve_lGebKfPYcMiYRIdY13zF9FFHxVyVYANdipJ4vbVfcP9X15vsxFqxeUeOlrSVK_wpnDsf-rcvntC9USnOiu9_tAzmAIFUgGsnxiIKDn8wPyOWn0_-qfoh_tkANXo7ffILZeEN65aZZXTN1y9NdLep7p9NS5bVYEPG0mdkOSCjX2n33kJ8NuvhqXIsUBE91-4wsEaZuLIjnHX25J_XXzwdhFKt5fzJBe1WbqLjuy7Wx-d4OOEvd1OxSX_UmqtllkUFVMPnw"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Midnight Jazz</span>
+<button class="ml-auto w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-[0_0_15px_rgba(207,188,255,0.4)] transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="glass-card p-4 rounded-xl flex items-center gap-md group cursor-pointer hover:bg-white/10 transition-all active:scale-95">
+<div class="w-16 h-16 rounded-lg overflow-hidden shadow-lg">
+<img alt="Mood Mix" data-alt="A cinematic shot of rain on a window at night, with city lights blurred in the background into soft colorful circles. The mood is nostalgic and intimate, perfectly capturing the midnight solitude aesthetic. High resolution with realistic water droplets and deep contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRarDu0CegOBvmMRF_Smvw6EXZYwX-pSMotzwDePi3bi2zMpqQjbuFCwnnzLSpuHU_Mf_YQlPCdSNZ5WU_q_zQN49tWwH_P8KZcwxrycu6oL5fDM7lIa-pVMceNRZ7dvjsZkGMij--scaca82EzD7my2JbQWcWsADIbvchgKVDleoDpNqnCqPCMc82AHom3MqMRGz9NPJYw6SWAiCfDDcoe_hr79mKN7Gw7_PTzcoJO5AC1zOZM1Hb1BaRXiFoXNK5GY7fe_m8GbM"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Rainy Beats</span>
+<button class="ml-auto w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-[0_0_15px_rgba(207,188,255,0.4)] transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="glass-card p-4 rounded-xl flex items-center gap-md group cursor-pointer hover:bg-white/10 transition-all active:scale-95">
+<div class="w-16 h-16 rounded-lg overflow-hidden shadow-lg">
+<img alt="Mood Mix" data-alt="Minimalist album cover art with a single glowing thin neon line forming a circle on a pitch black background. The style is modern and ethereal, using a vibrant cyan glow that reflects slightly on a textured surface. Clean architectural design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8eJluYNOFsGRZptGVCdPawd8MtlVM6fsV4t9XIxLOOK1HVyibdJ2F3m5AsoQqGxEaaYbDoicQTYL-7air4RsCxDmvBtSv7HrgWyE-bntYTyg_qfXWCPR15ywAhSYeSKHvsPucYs0Hji3xuKDHllhyJg_Rtp_HZ-61lPXO_aNY_IjC1CMsZbxQ3MmVhaAX-89veCy4oE-MzXak9RqyTe-ie82xk1OAtO8AyFnJAKOERs--aWGMPLc86-1jhZYmaNE3ng1L9ODMHEo"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Synthesized</span>
+<button class="ml-auto w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-[0_0_15px_rgba(207,188,255,0.4)] transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Recently Played -->
+<section class="mb-xl overflow-hidden">
+<div class="flex justify-between items-end mb-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Recently Played</h2>
+<button class="text-primary font-label-sm text-label-sm uppercase tracking-widest hover:underline">See All</button>
+</div>
+<div class="flex gap-md overflow-x-auto hide-scrollbar pb-xs">
+<!-- Card 1 -->
+<div class="min-w-[160px] md:min-w-[200px] flex flex-col gap-xs group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden glass-card">
+<img alt="Album Cover" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Electronic music stage with vibrant laser lights cutting through a dark, foggy atmosphere. Intense colors of magenta and electric blue illuminate a silhouette of a performer. High energy, cinematic mood with sharp focus and deep blacks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtZ9riXbAPGlKFJ3QJy5PKSj_NJAgYHk6aPqeQ0eJrBkV5ZDi-jL03leL-0Eo-zsUfyhyiU1V9JYmOXRBZhuUK8R_GbtIO3rCclek560GiArifQlrw7QO6Ya1-pBB-DZllKP14pRILw_txBp0JoXJsyCn-4Zot1RetrunBTLSJkuV3QIpTpqRGC5fiO7isSmoWvTyFjM379c3TQVZ_MhR7fhdPXl8Ly5DBClsz8DouOtituA2LfoCyN4qu8fURzJIULUFwxYY34VU"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h3 class="font-headline-lg-mobile text-on-surface truncate">After Hours</h3>
+<p class="text-on-surface-variant/60 text-label-sm">The Weeknd</p>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[160px] md:min-w-[200px] flex flex-col gap-xs group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden glass-card">
+<img alt="Album Cover" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A vintage turntable spinning a vinyl record in a dimly lit room. Warm amber light catches the grooves of the record and the metallic arm of the player. Nostalgic, intimate atmosphere with soft focus background and rich textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzAi8NrxhPNAH3DnBFPUmihV0VDdSf9ZoI-dz-Re_NSLHe7__w3jZkx1b9eyGRoW1zFgL0sRfPv5e_KWvaPoJBUkL69Tc-cPSMzgQ_CYL_6lckZ3em77WJJ0f4OZ1TQoXwfTsPmzTApnLM1ytcXWF1sdcg2Enk6ej93YZ7P7uzyFqoSQ1opTKJCTNCp0HSZqPNuzQa4rfB7eQeQqTUDm9pXP8KPJyl9s6p-LYyxD-2TeenhBC1XoXkf8YRBZntOAYUpkN0qDF0BC0"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h3 class="font-headline-lg-mobile text-on-surface truncate">Lofi Girl</h3>
+<p class="text-on-surface-variant/60 text-label-sm">ChilledCow</p>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[160px] md:min-w-[200px] flex flex-col gap-xs group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden glass-card">
+<img alt="Album Cover" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A modern microphone stand in a dark recording studio with purple ambient lighting. The background features sound-absorbing panels and subtle light leaks. Professional, creative atmosphere with a focus on metallic textures and cool color tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaN9HWsn7Kn__kzQZz27qQS2BinphY2OH-SPnYb9h7laKJwWRtEd_kq8JCOQSKIoknI8-0uScrvho67HsKr0QwddUnkonoeL8wPWIU4nx-pdiypduyPqjhzgPdgeuq7WYWNxCPxbbUPTBOuLiI4gkS_3eodYQKc7rdkh5050dRS1uiIOhgh3xBpMZCJXPGdtZ53fcgqFgpWgu3gYSHBQhhuDrkDHNS_W98NDmu9Kuz2tppkL6RXzObTnoOIJESOId1BoRpKc_0Vkg"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h3 class="font-headline-lg-mobile text-on-surface truncate">Ethereal Voices</h3>
+<p class="text-on-surface-variant/60 text-label-sm">Aurora</p>
+</div>
+<!-- Card 4 -->
+<div class="min-w-[160px] md:min-w-[200px] flex flex-col gap-xs group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden glass-card">
+<img alt="Album Cover" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Deep ocean waves under a moonlit sky. The moonlight creates a shimmering silver path on the dark blue water. Serene, mysterious, and grand aesthetic with a dark color palette. High-quality nature photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeWg_zpJ-fc1rbliqCwXQ2475MQaqUxnptJQppqJjBReqe7WhzuZPD33-3QATHYMmvs-xs0hKwJA8gwq0tarFToZxir5Q-_C1wwp2EDq1pQYtsO4qLBoHhJ2UIw6BCf0CkWRQjatoShtEglJ7cC7TYfXrF5cNr1NgMr2uJ_FpfebZVZ8_VbDIIjvL80so9zpLp44jnebvu-X_bxzDH7dS3ZACALHvFMgAy8E63TK8tJ6cMJtb11UC-EGvEKpHPyROkIseKUfl5emM"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h3 class="font-headline-lg-mobile text-on-surface truncate">Ocean Tides</h3>
+<p class="text-on-surface-variant/60 text-label-sm">Ambient Waves</p>
+</div>
+</div>
+</section>
+<!-- Trending Bento Grid -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Trending Now</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Large Feature -->
+<div class="md:col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden glass-card h-80 md:h-auto group">
+<img alt="Trending Artist" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000" data-alt="A cinematic night scene of a lonely street lamp in the fog, casting a warm yellow glow against deep blue shadows. The atmosphere is quiet and reflective, embodying midnight solitude. Professional photography with high contrast and moody lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxktYMeqVFDz6CsCtAJv0rVhjKCVWE-zGxPxuBcKp6LxExb5c4mtFGbHXlRSr986be6yKv5SL0PRyO9gB7cReEvLc4A9NHw66FnOghrkIP57ZugBdH2yLxsdiXefiOxnfksKkv9NUWoGH-Ao_ngRWGkswSs0i-wZCW8Exzoeq8NVaQ6quxLQJqHciuj074PgFNL2uNhZCtjZjGXOSgQ7-YKVyIVwzVQUUnvsh4d-6rDMbQHDZlzaMigA40Qn3tjm1hOpM6Uxuk7lI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent flex flex-col justify-end p-lg">
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-label-sm w-fit mb-xs backdrop-blur-md border border-primary/30">FEATURED ARTIST</span>
+<h3 class="font-display-md text-display-md text-white mb-xs">Starlight Echoes</h3>
+<p class="text-on-surface-variant mb-md max-w-xs">Experience the new album that's defining the midnight aesthetic.</p>
+<button class="bg-primary text-on-primary px-lg py-3 rounded-full font-headline-lg-mobile w-fit hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(207,188,255,0.3)]">Listen Now</button>
+</div>
+</div>
+<!-- Small Item 1 -->
+<div class="md:col-span-2 glass-card rounded-2xl p-md flex items-center gap-md hover:bg-white/5 transition-all cursor-pointer">
+<span class="text-display-md text-on-surface-variant/20 font-bold">01</span>
+<div class="w-12 h-12 rounded bg-surface-container flex-shrink-0 overflow-hidden">
+<img alt="Song Art" data-alt="Abstract vibrant geometric shapes floating in a dark digital space with neon trails. Electric pink and purple highlights. Modern 3D render." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe8WHmbczPhzJe8U16vDg3iB2x36oGsVkm9RvFHS4-zzNJUVMW-U4jgnoRwEkI-Xm1Vt1H3c-InTALHooypYYmeVudLKfXRnWU5Pb6lQPPMRvWogBuDlQZP-hGj6dliBcT_u5cBHZe2PgxMCR-_lR9cErbd1WbuQAncpXCWpICjRkH2hM7HWRqD2nSYRfjXpRLqANfxlQ9fLjfE7QatCe9yOaOM1MpsiuHAdjr0J7YMXa1UPOy-TMccwFblJDGlZH17Bbwp7yGI1k"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg text-on-surface">Neon Dreams</h4>
+<p class="text-label-sm text-on-surface-variant">Synthwave Duo</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<!-- Small Item 2 -->
+<div class="md:col-span-2 glass-card rounded-2xl p-md flex items-center gap-md hover:bg-white/5 transition-all cursor-pointer">
+<span class="text-display-md text-on-surface-variant/20 font-bold">02</span>
+<div class="w-12 h-12 rounded bg-surface-container flex-shrink-0 overflow-hidden">
+<img alt="Song Art" data-alt="Close up of a forest floor at twilight with glowing mushrooms emitting a soft green light. Ethereal and magical atmosphere. Moody forest colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpT5WliFw3GhaHtp3PsfOQtTC3scU9bTdZ6rUaM4bxMBD9Ht9hUh9f2TDNAOWd0t2NT9hIJjjY71aoQz-KIHlCQa0QTpAPPthBHj2EyGAbOJI1860bi4mu9rhg3U_23njXWjNpEtS1wNv7s1a5W60iTCzDbNRN1JurAUdnu8KvfrI8h4kqby7Qi7UKYn--VCVNYtqNpXrfU9QhudayXg_-uGYJnZ_5amFthzbjPoyeIlbPW4vqrokud8j7t03npxfipfscn32iViI"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg text-on-surface">Quiet Forest</h4>
+<p class="text-label-sm text-on-surface-variant">Nature Sounds</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+</section>
+<!-- Recommended for Mood -->
+<section class="mb-gutter">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">For Your Midnight</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-gutter">
+<!-- Genre Chip-like cards -->
+<div class="aspect-[4/5] rounded-2xl relative overflow-hidden group cursor-pointer">
+<img alt="Genre" class="absolute inset-0 w-full h-full object-cover" data-alt="A beautiful dark gradient from deep navy to soft violet. Minimalist and clean texture, like a high-end digital wallpaper. Perfect for UI backgrounds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbVLGYxj6BO3X5JrTYkYDK9b4WuPAh74apITa0arlC-jkIkmLMCSSxAJXkuFRGLWSmgWspbN5KVRKE1yZMjJ-3b4LDIA0l79xbQ6UgC2kxP7hud89ifyvj5gC06gU_ZCWHtxCBQwaF3Nt7iFS2ZTSf34RNxtKo_5owcTk6UTg51wmFU1Pl7EWfU8uU6v0u8aGprk_tOm5v5O6-N5BW0U3xXh0vfKUWRS1f62Sz65YA1qICVMDcjV5vLB7elWDiBNLuumNm2CHsa0Q"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all flex items-end p-md">
+<h4 class="font-headline-lg text-white">Focus</h4>
+</div>
+</div>
+<div class="aspect-[4/5] rounded-2xl relative overflow-hidden group cursor-pointer">
+<img alt="Genre" class="absolute inset-0 w-full h-full object-cover" data-alt="Starry night sky over a quiet mountain range. The Milky Way is visible as a brilliant band of stars. Majestic, calm, and vast visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_9J9ds47Np-J3XATVaYXTODrXeBQwKYTKERXibL4x_C_3ziQq7jbLInn93XC2dvhr8Jcp5ckKk6BOeJP6cczpG6PRONbN_9Hj7By9x3urE9DLk8B5mJpn_j2JUA1VaS-z6crGUuMr-SoATHeRrWrQG6988i6WWwxKXP905h00wXu-L9eaT8H9Xo0FFvmUxT54WgbO5fOu0t0ylA6KazFZtYPve5MbS-F2mdZrhjfHQ_c-tx4GeNB2VBUjELKhi0OKWHOFItR6-DI"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all flex items-end p-md">
+<h4 class="font-headline-lg text-white">Sleep</h4>
+</div>
+</div>
+<div class="aspect-[4/5] rounded-2xl relative overflow-hidden group cursor-pointer">
+<img alt="Genre" class="absolute inset-0 w-full h-full object-cover" data-alt="A modern cityscape at night with neon lights reflecting in puddles on the street. Cyberpunk aesthetic with vibrant colors and dark shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP4oHOA32PTQEwhZIxwWPP01I-zwJNitR5qzKid4Kvfqh7baImy3hRi8zJ7atwKJIWKqSUlUejjSz-CphmWq-4SotPSU-3ocqx23g2yR7WBy3D-TZbQn0FDMMe0s96B8z0iRAe_lLqAqRkk4dwuUr5uofj8rwesozwqLyEKaG7P9VBWAXOaZRHo16aTETM1XIB9KUjyl5PccuJWEw0f6Lv0DvrJUcEQZfALumqojhm5JNl3ZohYthqAJ8g96x6fKisZa5E3UbTvnA"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all flex items-end p-md">
+<h4 class="font-headline-lg text-white">Chill</h4>
+</div>
+</div>
+<div class="aspect-[4/5] rounded-2xl relative overflow-hidden group cursor-pointer hidden md:block">
+<img alt="Genre" class="absolute inset-0 w-full h-full object-cover" data-alt="An old dusty library with warm candle light illuminating leather bound books. Intimate, studious, and cozy atmosphere. Rich brown and gold tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXl7_dkG5R5wx7mscvasYoQtgGgmjr4U-HsfjQcStUI3gCMk_0LpsEsMtw4ufsUQ97K7gMhw-yT8NenaNPHd6J6JtKYVEAO7gufxLRT0M3Oytk1CfzdJKpXqChDTMetdalrHs_MfiXVAzrn8eIYgQ7Okg-ONd71dAF0YD31ClVm_24AtdNjLPwBSka0Br0TAhiKBG2x2knHpjk4vB5LqbXtpaj-lAH0mJE_KlDCUQHXmxrSxnzvmXqeAvueAKc0i0YczcsYWt_dBc"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all flex items-end p-md">
+<h4 class="font-headline-lg text-white">Deep Work</h4>
+</div>
+</div>
+<div class="aspect-[4/5] rounded-2xl relative overflow-hidden group cursor-pointer hidden lg:block">
+<img alt="Genre" class="absolute inset-0 w-full h-full object-cover" data-alt="A lonely car driving on a dark highway at night with long exposure light trails. Sense of movement and travel through the night." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-8bcEvtWnkWEWdceVhgrjfReFVQ_CksUU2lwAMlO2URVd_k8qxs7cM1DDurb354ARjEJ0Rq4Y7FJFxNBV2RYMQtCY5rZS5nyLidWev51hBqqIx7K7unIN3vSB4brkckEdRfW50eRJSgxp25p2kBVmAm3ONZnkG-V8zr1w8tVyj6UtjyfBAv92MLIN91k4DmcXJsK2llHA_2eWk7rw6qLw_1qIfNvagezvi2KsWlENKbQP25YEL5ZD2lAdkmnBLicoS_QtszKBSa0"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all flex items-end p-md">
+<h4 class="font-headline-lg text-white">Travel</h4>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Mini Player -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-2xl z-50 glass-card rounded-2xl p-3 flex items-center gap-md border border-primary/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
+<div class="w-12 h-12 rounded-lg overflow-hidden shadow-lg flex-shrink-0">
+<img alt="Current Song" data-alt="Miniature album art of the currently playing track featuring vibrant stage lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4DT7hBUZBfEOJc6vQpkERpAkmU-v_Kq-oDsZoYvKskvmM1RV9eRIt8RJVaydxwBZ5yOgor8Jb8kc7h-kmz6JXi4f6IafSEK5aYkmmYotkJPJrePHE7BBhsvvwdvRtqsgezYn7aQ5D26E4U7ETl7kZDFlbaWmhDQTldva2b6W-nM6UDY1dwxfZ5cBMph84k8NUFhjalDH8dsTDBmwWptXnwsLPGhGncBlvHi0JYFmj4WVOIDvU5lzlNCWYzYtIbb0S8o1F21F9xkc"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-body-lg text-on-surface truncate">Blinding Lights</h4>
+<p class="text-label-sm text-primary truncate">The Weeknd</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">devices</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+</div>
+<!-- Progress bar visual -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-white/5 overflow-hidden rounded-b-2xl">
+<div class="h-full bg-primary w-1/3 shadow-[0_0_8px_rgba(207,188,255,0.8)]"></div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-white/5 shadow-[0_-8px_32px_rgba(0,0,0,0.4)] flex justify-around items-center h-20 pb-safe px-4">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim drop-shadow-[0_0_12px_rgba(207,188,255,0.4)] hover:text-primary transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-on-surface-variant/60 hover:text-primary transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-on-surface-variant/60 hover:text-primary transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-label-sm text-label-sm mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-on-surface-variant/60 hover:text-primary transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

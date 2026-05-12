@@ -1,0 +1,222 @@
+# POPIFY — UI/UX Design PRD
+## Project Overview
+POPIFY is a modern music streaming Progressive Web App (PWA) inspired by Spotify and YouTube Music.
+The main goal is to create a clean, immersive, emotional, and nostalgic music experience where users can:
+- listen to music for free
+- play music in background mode
+- upload their own songs
+- explore music by genre
+- enjoy a smooth mobile-first experience
+This project will later be developed using:
+- Next.js
+- Tailwind CSS
+- PWA
+- Supabase
+IMPORTANT:
+The project folder already exists in VSCode with the name:
+`POPIFY`
+DO NOT create another project folder inside it.
+---
+# Design Vision
+Create a music platform that feels:
+- nostalgic
+- emotional
+- immersive
+- calm at night
+- modern but warm
+- similar to listening music during late night moments
+The UI should combine:
+- modern Spotify-like layouts
+- dark cinematic atmosphere
+- soft glowing accents
+- emotional and nostalgic mood
+---
+# Design Style
+## Main Style
+- Modern minimalist
+- Dark mode first
+- Glassmorphism subtle effect
+- Smooth gradients
+- Soft shadows
+- Rounded corners
+- Ambient glowing UI
+## Mood & Emotion
+The design should feel like:
+- listening music at midnight
+- rainy night vibes
+- memories and nostalgia
+- emotional but premium
+- calm and immersive
+---
+# Color Direction
+## Primary Colors
+- Deep black
+- Dark charcoal
+- Midnight blue
+- Soft gray
+## Accent Colors
+- Soft neon green
+- Dim purple glow
+- Warm orange glow
+- Bluish ambient light
+Avoid:
+- overly colorful UI
+- strong bright colors
+- childish aesthetic
+---
+# Typography
+Use modern clean typography:
+- Inter
+- Satoshi
+- SF Pro Display
+- Poppins
+Style:
+- bold elegant headings
+- clean readable text
+- spacious layout
+---
+# Core Pages
+## 1. Landing Page
+Sections:
+- Hero section
+- App preview
+- Features showcase
+- Genre showcase
+- CTA install PWA
+- Footer
+Mood:
+- cinematic
+- emotional
+- immersive
+---
+## 2. Home Page
+Contains:
+- recently played
+- trending songs
+- recommended songs
+- genre cards
+- mini player
+Layout:
+- Spotify-inspired
+- clean spacing
+- smooth scrolling
+---
+## 3. Explore Page
+Contains:
+- search bar
+- genre categories
+- trending music
+- discovery section
+---
+## 4. Upload Music Page
+Features:
+- drag & drop upload
+- genre selector
+- cover preview
+- upload progress
+---
+## 5. Playlist Page
+Contains:
+- user playlists
+- playlist details
+- song lists
+---
+## 6. Fullscreen Music Player
+MOST IMPORTANT PAGE.
+Must include:
+- large album cover
+- blurred background
+- emotional atmosphere
+- glowing playback controls
+- animated progress bar
+The player should feel:
+- immersive
+- premium
+- emotional
+- relaxing
+Inspired by:
+- Spotify
+- Apple Music
+- YouTube Music
+---
+# Required Features
+## Music Features
+- play/pause
+- next/previous
+- shuffle
+- repeat
+- volume control
+- progress slider
+- queue system
+## Upload Features
+Users can upload:
+- song file
+- cover image
+- artist name
+- genre
+Genres:
+- Pop
+- Rock
+- Pop Punk
+- Reggae
+- Dangdut
+- Indie
+- Lo-fi
+- EDM
+- Jazz
+---
+# Mobile UX Requirements
+The app is primarily mobile-first.
+Must support:
+- Android devices
+- iPhone X and newer
+- tablets
+- desktop responsive layout
+Mobile requirements:
+- bottom navigation
+- large touch areas
+- smooth transitions
+- no horizontal overflow
+- floating mini player
+---
+# PWA Requirements
+The app must:
+- be installable
+- support background playback
+- support lockscreen controls
+- work smoothly on mobile
+- feel like a native app
+---
+# Animation Direction
+Use subtle modern animations:
+- fade transitions
+- smooth hover effects
+- glowing UI animations
+- floating ambient effects
+- smooth page transitions
+Avoid excessive animations.
+---
+# Visual Inspiration
+Combine inspiration from:
+- Spotify
+- Apple Music
+- YouTube Music
+- rainy midnight aesthetics
+- nostalgic cinematic interfaces
+The final UI should feel:
+- emotional
+- premium
+- modern
+- immersive
+- late-night nostalgic
+---
+# Final Design Goal
+POPIFY should feel like:
+“A modern music player for late-night memories.”
+The experience must be:
+- smooth
+- emotional
+- relaxing
+- clean
+- premium
+- addictive
